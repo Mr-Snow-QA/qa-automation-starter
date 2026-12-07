@@ -1,0 +1,19 @@
+# Dependencies (re-created by "npm install" / "npm ci")
+node_modules/
+
+# Playwright output (generated on every run)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Secrets - never commit these. Use .env.example as the template.
+.env
+.env.*
+!.env.example
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.log
