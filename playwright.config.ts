@@ -39,6 +39,10 @@ export default defineConfig({
 
   // Settings shared by every test.
   use: {
+    // getByTestId('x') will look for elements with data-test="x" (SauceDemo's convention).
+    // Playwright's default is data-testid.
+    testIdAttribute: 'data-test',
+
     // Trace = a "flight recorder" of the test (DOM snapshots, network, console).
     // Only recorded when a test is retried, to keep runs fast.
     trace: 'on-first-retry',
@@ -50,14 +54,12 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
 
-  // A "project" = one browser configuration. All three are AVAILABLE here.
-  // Which ones actually run is chosen on the command line with --project:
-  //   npm test                         -> chromium only (our default)
-  //   npm run test:all-browsers        -> all three
-  //   npx playwright test --project=firefox -> just firefox
+  // A "project" = one browser configuration. Every test runs once per project listed.
+  // We run Chrome only ("chromium" = Chrome for Testing, Google's build for automation).
+  // To run cross-browser, remove the // in front of firefox and/or webkit.
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    // { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    // { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
 });
