@@ -1,0 +1,34 @@
+{
+  "name": "qa-automation-starter",
+  "version": "1.0.0",
+  "description": "A learning project for test automation with Playwright + TypeScript.",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:all-browsers": "playwright test",
+    "test:ui": "playwright test tests/ui --project=chromium",
+    "test:api": "playwright test tests/api --project=chromium",
+    "test:smoke": "playwright test --grep @smoke --project=chromium",
+    "test:headed": "playwright test --headed --project=chromium",
+    "test:debug": "playwright test --debug --project=chromium",
+    "test:uimode": "playwright test --ui",
+    "report": "playwright show-report",
+    "lint:types": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mr-Snow-QA/qa-automation-starter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Mr-Snow-QA/qa-automation-starter/issues"
+  },
+  "homepage": "https://github.com/Mr-Snow-QA/qa-automation-starter#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
